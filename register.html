@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>SwiftHost | Registreren</title>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="logo">Swift<span>Host</span></div>
+            <h2>Maak een account</h2>
+            <p>Krijg direct toegang tot je gratis Minecraft server.</p>
+            
+            <form action="/register" method="POST">
+                <div class="input-group">
+                    <label>Gebruikersnaam</label>
+                    <input type="text" name="username" placeholder="Kies een naam" required>
+                </div>
+                <div class="input-group">
+                    <label>Wachtwoord</label>
+                    <input type="password" name="password" placeholder="Kies een wachtwoord" required>
+                </div>
+                <button type="submit" class="btn-main">Account Aanmaken</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Heb je al een account? <a href="/login">Log hier in</a></p>
+                <a href="/" class="back-home">← Terug naar home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

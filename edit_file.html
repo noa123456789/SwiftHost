@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit: {{ filename }}</title>
+    <style>
+        body { background: #08080c; color: white; font-family: sans-serif; padding: 30px; }
+        .box { max-width: 1100px; margin: auto; background: #11111a; padding: 20px; border-radius: 12px; }
+        textarea { width: 100%; height: 600px; background: #000; color: #00ff00; border: 1px solid #333; padding: 15px; font-family: 'Consolas', monospace; border-radius: 5px; }
+        .btn { padding: 12px 25px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .save { background: #10b981; color: white; }
+        .cancel { background: #444; color: white; text-decoration: none; display: inline-block; padding: 10px 20px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Bewerken: {{ filename }}</h2>
+        <form method="POST">
+            <textarea name="content">{{ content }}</textarea>
+            <button type="submit" class="btn save">Bestand Opslaan</button>
+            <a href="{{ url_for('file_manager', server_id=server['id']) }}" class="cancel">Annuleren</a>
+        </form>
+    </div>
+</body>
+</html>

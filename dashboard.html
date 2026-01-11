@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftHost Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f1a;
+            --card-bg: #1a202e;
+            --border-color: #2d3748;
+            --text-color: #e2e8f0;
+            --primary-color: #6366f1; /* Indigo */
+            --primary-dark: #4f46e5;
+            --accent-color: #10b981; /* Emerald */
+            --danger-color: #ef4444; /* Red */
+            --warning-color: #f59e0b; /* Amber */
+            --info-color: #3b82f6; /* Blue */
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .navbar .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logo i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .navbar .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .navbar .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .navbar .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .navbar .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .user-info span {
+            margin-right: 15px;
+            font-weight: 400;
+        }
+
+        .navbar .user-info a {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar .user-info a:hover {
+            background-color: #dc2626; /* Darker red */
+        }
+
+
+        /* --- Header --- */
+        .header {
+            padding: 40px 0;
+            text-align: center;
+            background: linear-gradient(45deg, var(--bg-color) 0%, #1a2333 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: -webkit-linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* --- Flash Messages --- */
+        .flash-messages {
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        .flash {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .flash.success { background-color: #1a5327; border: 1px solid #28a745; color: #d4edda; }
+        .flash.danger { background-color: #5c181a; border: 1px solid #dc3545; color: #f8d7da; }
+        .flash.warning { background-color: #5c3c10; border: 1px solid #ffc107; color: #fff3cd; }
+        .flash.info { background-color: #173b6d; border: 1px solid #17a2b8; color: #d1ecf1; }
+
+        .flash button {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Server List --- */
+        .server-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .server-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .server-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .server-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .server-card h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .server-info {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .server-info p {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        .server-info p i {
+            margin-right: 10px;
+            color: var(--border-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .server-info .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online { background-color: var(--accent-color); }
+        .status-offline { background-color: var(--danger-color); animation: none; }
+        .status-starting { background-color: var(--warning-color); animation: pulse-yellow 2s infinite; }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        @keyframes pulse-yellow {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .server-actions {
+            display: flex;
+            justify-content: flex-end; /* Knoppen rechts uitlijnen */
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #4a5568; /* Darker gray */
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2d3748;
+            transform: translateY(-2px);
+        }
+
+        /* --- Create Server Form --- */
+        .create-server-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .create-server-section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .create-server-section h2 i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+            outline: none;
+        }
+
+        .btn-create {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-create:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            margin-top: 80px;
+            padding: 30px 0;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .navbar .nav-links {
+                margin-top: 15px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .navbar .nav-links a {
+                margin: 5px 0;
+            }
+            .navbar .user-info {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .header p {
+                font-size: 1rem;
+            }
+            .server-grid {
+                grid-template-columns: 1fr;
+            }
+            .server-card {
+                padding: 20px;
+            }
+            .server-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{{ url_for('dashboard') }}" class="logo">
+                <i class="fas fa-server"></i> SwiftHost
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                {% if session.get('is_admin') %}
+                    <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-user-shield"></i> Admin Panel</a>
+                {% endif %}
+            </div>
+            <div class="user-info">
+                <span>Welkom, {{ session.get('username', 'Gast') }}</span>
+                <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Uitloggen</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="header">
+        <div class="container">
+            <h1>Jouw Servers</h1>
+            <p>Beheer al je Minecraft servers eenvoudig en snel via dit krachtige dashboard.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">
+                            <span>{{ message }}</span>
+                            <button type="button" onclick="this.parentElement.style.display='none';">&times;</button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <div class="server-grid">
+            {% if servers %}
+                {% for server in servers %}
+                    <div class="server-card">
+                        <h3>
+                            <i class="fas fa-cubes"></i> {{ server.name }}
+                        </h3>
+                        <div class="server-info">
+                            <p><i class="fas fa-microchip"></i> RAM: {{ server.ram_max }}</p>
+                            <p><i class="fas fa-gamepad"></i> Type: {{ server.server_type }} ({{ server.version }})</p>
+                            <p><i class="fas fa-network-wired"></i> Poort: {{ server.port }}</p>
+                            <p>
+                                <span class="status-indicator status-{{ server.status | lower }}"></span>
+                                Status: {{ server.status }}
+                            </p>
+                        </div>
+                        <div class="server-actions">
+                            <a href="{{ url_for('manage_server', server_id=server.id) }}" class="btn btn-primary">
+                                <i class="fas fa-cogs"></i> Beheer Server
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="create-server-section" style="grid-column: 1 / -1; text-align: center;">
+                    <h2>Je hebt nog geen servers.</h2>
+                    <p style="margin-bottom: 20px;">Begin nu met het hosten van je eerste Minecraft server!</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="create-server-section">
+            <h2><i class="fas fa-plus-circle"></i> Nieuwe Server Aanmaken</h2>
+            <form action="{{ url_for('create_server') }}" method="POST">
+                <div class="form-group">
+                    <label for="server_name">Servernaam</label>
+                    <input type="text" id="server_name" name="server_name" placeholder="Mijn Awesome Server" required>
+                </div>
+                <div class="form-group">
+                    <label for="ram">Geheugen (RAM)</label>
+                    <select id="ram" name="ram">
+                        <option value="1GB">1 GB</option>
+                        <option value="2GB" selected>2 GB</option>
+                        <option value="4GB">4 GB</option>
+                        <option value="8GB">8 GB</option>
+                        <option value="16GB">16 GB</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <label for="version">Minecraft Versie</label>
+                    <select id="version" name="version">
+                        <option value="1.20.4" selected>1.20.4</option>
+                        <option value="1.20.1">1.20.1</option>
+                        <option value="1.19.4">1.19.4</option>
+                        <option value="1.18.2">1.18.2</option>
+                        <option value="1.17.1">1.17.1</option>
+                        <option value="1.16.5">1.16.5</option>
+                        <option value="1.12.2">1.12.2</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-create"><i class="fas fa-rocket"></i> Server Aanmaken</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SwiftHost. Alle rechten voorbehouden.</p>
+            <p>Powered by <a href="#" target="_blank">Jouw Naam</a></p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>SwiftHost | High-Performance Minecraft Hosting</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Swift<span>Host</span></div>
+        <div class="nav-links">
+            <a href="/login" class="btn-secondary">Inloggen</a>
+            <a href="/register" class="btn-primary">Aanmelden</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Krachtige Minecraft Servers, <br><span class="highlight">Helemaal Gratis.</span></h1>
+        <p>Start vandaag je eigen community op de hardware van SwiftHost.</p>
+        <a href="#plans" class="btn-main">Bekijk Plannen</a>
+    </header>
+
+    <section id="plans" class="pricing">
+        <div class="card free">
+            <div class="card-header">
+                <h3>Free Plan</h3>
+                <span class="price">€0<span>/mnd</span></span>
+            </div>
+            <ul>
+                <li>1GB Dedicated RAM</li>
+                <li>Eigen Port Toewijzing</li>
+                <li>Mods Folder Toegang</li>
+                <li>Draait op SwiftHost Hardware</li>
+            </ul>
+            <a href="/register" class="btn-card">Nu Claimen</a>
+        </div>
+
+        <div class="card premium">
+            <div class="card-header">
+                <h3>Premium</h3>
+                <span class="badge">Binnenkort</span>
+                <span class="price">€--<span>/mnd</span></span>
+            </div>
+            <ul>
+                <li>8GB DDR4 RAM</li>
+                <li>24/7 Support</li>
+                <li>NVMe SSD Opslag</li>
+                <li>Custom Domeinnaam</li>
+            </ul>
+            <button disabled class="btn-card disabled">Coming Soon</button>
+        </div>
+    </section>
+</body>
+</html>

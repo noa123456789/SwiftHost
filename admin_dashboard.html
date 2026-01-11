@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>SwiftHost Admin | Alle Servers</title>
+    <style>
+        body { background: #0a0a0a; color: white; font-family: sans-serif; padding: 20px; }
+        .admin-box { max-width: 1200px; margin: auto; background: #151515; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #222; }
+        th { background: #1a1a1a; color: #007bff; }
+        .search-input { padding: 10px; width: 300px; background: #222; border: 1px solid #444; color: white; border-radius: 5px; }
+        .save-btn { background: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+        .logout { float: right; color: #ff4d4d; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="admin-box">
+        <a href="{{ url_for('admin_logout') }}" class="logout">Uitloggen</a>
+        <h1>SwiftHost Server Manager</h1>
+
+        <form method="GET" action="{{ url_for('admin_dashboard') }}">
+            <input type="text" name="search" class="search-input" placeholder="Zoek op server of gebruiker..." value="{{ request.args.get('search', '') }}">
+            <button type="submit" class="save-btn" style="background:#007bff">Zoeken</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Eigenaar</th>
+                    <th>Servernaam</th>
+                    <th>Type</th>
+                    <th>RAM</th>
+                    <th>Status</th>
+                    <th>Actie</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for server in servers %}
+                <tr>
+                    <td>{{ server['username'] }}</td>
+                    <td>{{ server['name'] }}</td>
+                    <form action="{{ url_for('admin_edit_server', server_id=server['id']) }}" method="POST">
+                        <td>
+                            <select name="server_type" style="background:#222; color:white;">
+                                <option value="Minecraft" {% if server['server_type'] == 'Minecraft' %}selected{% endif %}>Minecraft</option>
+                                <option value="FiveM" {% if server['server_type'] == 'FiveM' %}selected{% endif %}>FiveM</option>
+                                <option value="Ark" {% if server['server_type'] == 'Ark' %}selected{% endif %}>Ark</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select name="ram" style="background:#222; color:white;">
+                                <option value="1GB" {% if server['ram'] == '1GB' %}selected{% endif %}>1GB</option>
+                                <option value="4GB" {% if server['ram'] == '4GB' %}selected{% endif %}>4GB</option>
+                                <option value="8GB" {% if server['ram'] == '8GB' %}selected{% endif %}>8GB</option>
+                                <option value="16GB" {% if server['ram'] == '16GB' %}selected{% endif %}>16GB</option>
+                            </select>
+                        </td>
+                        <td>{{ server['status'] }}</td>
+                        <td><button type="submit" class="save-btn">Opslaan</button></td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
